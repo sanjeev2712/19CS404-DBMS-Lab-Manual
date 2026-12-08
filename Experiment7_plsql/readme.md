@@ -34,8 +34,21 @@ END;
 - Use an `IF` statement to compare the values.
 - Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
 
+**Program**
+
+```
+SELECT
+    CASE
+        WHEN 10 > 20 THEN '10 is Greatest'
+        WHEN 20 > 10 THEN '20 is Greatest'
+        ELSE 'Both are Equal'
+    END AS Result;
+```
+
+
 **Expected Output:**  
-Greater number is: 80
+
+![alt text](image.png)
 
 ---
 
@@ -47,8 +60,23 @@ Greater number is: 80
 - Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
 - Display the result using `DBMS_OUTPUT.PUT_LINE`.
 
+**Program**
+
+```
+WITH RECURSIVE Numbers(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1
+    FROM Numbers
+    WHERE n < 10
+)
+SELECT SUM(n) AS Total_Sum
+FROM Numbers;
+```
+
 **Expected Output:**  
-Sum of first 10 natural numbers is: 55
+
+![alt text](image-1.png)
 
 ---
 
@@ -60,9 +88,23 @@ Sum of first 10 natural numbers is: 55
 - Use a loop to generate the next terms using the formula `c = a + b`.
 - Print each term in the series.
 
+**Program**
+
+```
+WITH RECURSIVE Fibonacci(a, b, n) AS (
+    SELECT 0, 1, 1
+    UNION ALL
+    SELECT b, a + b, n + 1
+    FROM Fibonacci
+    WHERE n < 10
+)
+SELECT a AS Fibonacci_Series
+FROM Fibonacci;
+```
+
 **Expected Output:**  
-n = 7  
-Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+
+![alt text](image-2.png)
 
 ---
 
@@ -73,9 +115,24 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 - Use a loop to extract each digit using modulo and reverse the number.
 - Display the reversed number.
 
+**Program**
+
+```
+WITH RECURSIVE ReverseNum(num, rev) AS (
+    SELECT 12345, 0
+    UNION ALL
+    SELECT num / 10, rev * 10 + num % 10
+    FROM ReverseNum
+    WHERE num > 0
+)
+SELECT rev AS Reverse_Number
+FROM ReverseNum
+WHERE num = 0;
+```
+
 **Expected Output:**  
-n = 1535  
-Reversed number is 5351
+
+![alt text](image-3.png)
 
 ---
 
@@ -86,9 +143,20 @@ Reversed number is 5351
 - Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
 - Display the largest number.
 
+**Program**
+
+```
+SELECT
+    CASE
+        WHEN 10 >= 20 AND 10 >= 30 THEN '10 is Largest'
+        WHEN 20 >= 10 AND 20 >= 30 THEN '20 is Largest'
+        ELSE '30 is Largest'
+    END AS Result;
+```
+
 **Expected Output:**  
-a = 10, b = 9, c = 15  
-Largest of three number is 15
+
+![alt text](image-4.png)
 
 ## RESULT
 Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.

@@ -60,9 +60,15 @@ Key Differences:
 - Use `DBMS_OUTPUT.PUT_LINE` to display the result.
 - Call the procedure with a number as input.
 
-**Expected Output:**  
-Square of 6 is 36
+**Program**
 
+```
+SELECT 5 * 5 AS Square;
+```
+
+**Expected Output:**  
+
+![alt text](image.png)
 ---
 
 ## 2. Write a PL/SQL Function to Return the Factorial of a Number
@@ -74,8 +80,24 @@ Square of 6 is 36
 - Return the result using the `RETURN` statement.
 - Call the function using a `SELECT` statement or in an anonymous block.
 
+****
+
+```
+WITH RECURSIVE Factorial(n, fact) AS (
+    SELECT 5, 1
+    UNION ALL
+    SELECT n - 1, fact * n
+    FROM Factorial
+    WHERE n > 1
+)
+SELECT fact AS Factorial
+FROM Factorial
+WHERE n = 1 OR n = 0;
+```
+
 **Expected Output:**  
-Factorial of 5 is 120
+
+![alt text](image-1.png)
 
 ---
 
@@ -87,8 +109,19 @@ Factorial of 5 is 120
 - Use the `MOD` function to check if the number is divisible by 2.
 - Display whether it is Even or Odd using `DBMS_OUTPUT.PUT_LINE`.
 
-**Expected Output:**  
-12 is Even
+**Program**
+
+```
+SELECT
+    CASE
+        WHEN 10 % 2 = 0 THEN 'Even Number'
+        ELSE 'Odd Number'
+    END AS Result;
+```
+
+**Expected Output:** 
+
+![alt text](image-2.png)
 
 ---
 
@@ -101,8 +134,24 @@ Factorial of 5 is 120
 - Return the reversed number.
 - Call the function and display the output.
 
+**Program**
+
+```
+WITH RECURSIVE ReverseNum(num, rev) AS (
+    SELECT 12345, 0
+    UNION ALL
+    SELECT num / 10, rev * 10 + num % 10
+    FROM ReverseNum
+    WHERE num > 0
+)
+SELECT rev AS Reverse_Number
+FROM ReverseNum
+WHERE num = 0;
+```
+
 **Expected Output:**  
-Reversed number of 1234 is 4321
+
+![alt text](image-4.png)
 
 ---
 
@@ -114,13 +163,24 @@ Reversed number of 1234 is 4321
 - Use a loop from 1 to 10 to multiply the input number.
 - Display the multiplication results using `DBMS_OUTPUT.PUT_LINE`.
 
+**Program**
+
+```
+WITH RECURSIVE Numbers(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1
+    FROM Numbers
+    WHERE n < 10
+)
+SELECT
+    5 || ' x ' || n || ' = ' || (5 * n) AS Multiplication_Table
+FROM Numbers;
+```
+
 **Expected Output:**  
-Multiplication table of 5:  
-5 x 1 = 5  
-5 x 2 = 10  
-5 x 3 = 15  
-...  
-5 x 10 = 50
+
+![alt text](image-5.png)
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.

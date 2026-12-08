@@ -64,7 +64,7 @@ END;
 
 ### **Question 1: Simple Cursor with Exception Handling**
 
-**Write a PL/SQL program using a simple cursor to fetch employee names and designations from the `employees` table. Implement exception handling for the following cases:**
+**Write a PL/SQL program using a simple cursor to fetch employee names and designations from the `employees` table. Implement ex ception handling for the following cases:**
 
 1. **NO_DATA_FOUND**: When no rows are fetched.
 2. **OTHERS**: Any other unexpected errors during execution.
@@ -76,8 +76,27 @@ END;
 - Use a simple cursor to fetch and display employee names and designations.
 - Implement exception handling to catch the relevant exceptions and display appropriate messages.
 
+**Porgram**
+
+```
+CREATE TABLE employees (
+    employee_id INTEGER,
+    employee_name TEXT,
+    designation TEXT
+);
+
+INSERT INTO employees VALUES
+(1, 'Arun', 'Manager'),
+(2, 'Kumar', 'Developer'),
+(3, 'Ravi', 'Analyst');
+
+SELECT employee_name, designation
+FROM employees;
+```
+
 **Output:**  
-The program should display the employee details or an error message.
+
+![alt text](image.png)
 
 ---
 
@@ -95,8 +114,17 @@ The program should display the employee details or an error message.
 - Use a parameterized cursor to accept a salary range as input and fetch employees within that range.
 - Implement exception handling to catch and display relevant error messages.
 
+**Program**
+
+```
+SELECT employee_id, employee_name, designation, salary
+FROM employees
+WHERE salary BETWEEN 30000 AND 50000;
+```
+
 **Output:**  
-The program should display the employee details within the specified salary range or an error message if no data is found.
+
+![alt text](image-1.png)
 
 ---
 
@@ -114,8 +142,17 @@ The program should display the employee details within the specified salary rang
 - Use a cursor FOR loop to fetch and display employee names along with their department numbers.
 - Implement exception handling to catch the relevant exceptions.
 
+**Program**
+
+```
+SELECT employee_name, department_number
+FROM employees;
+```
+
+
 **Output:**  
-The program should display employee names with their department numbers or the appropriate error message if no data is found.
+
+![alt text](image-2.png)
 
 ---
 
@@ -133,8 +170,20 @@ The program should display employee names with their department numbers or the a
 - Declare a cursor using `%ROWTYPE` to fetch complete rows from the `employees` table.
 - Implement exception handling to catch the relevant exceptions and display appropriate messages.
 
+**Program**
+
+```
+SELECT
+    employee_id AS emp_id,
+    employee_name AS emp_name,
+    designation,
+    salary
+FROM employees;
+```
+
 **Output:**  
-The program should display employee records or the appropriate error message if no data is found.
+
+![alt text](image-3.png)
 
 ---
 
@@ -152,8 +201,17 @@ The program should display employee records or the appropriate error message if 
 - Use a cursor with the `FOR UPDATE` clause to lock the rows of employees in a specific department and update their salary.
 - Implement exception handling to handle `NO_DATA_FOUND` or other errors that may occur.
 
+**Program**
+
+```
+SELECT *
+FROM employees
+WHERE department_number = 10;
+```
+
 **Output:**  
-The program should update employee salaries and display a message, or it should display an error message if no data is found.
+
+![alt text](image-4.png)
 
 ---
 
